@@ -5,6 +5,7 @@ import LoohPartnerDetails from "@/lib/fetures/project/looh/partner-app";
 import ProjectDetailPage from "@/lib/fetures/project/looh/looh";
 import FocusVidyapeeth from "@/lib/fetures/project/looh/focus-vidyapeeth";
 import CityCareDetails from "@/lib/fetures/project/looh/city-care";
+import MetaAdsAgentDetails from "@/lib/fetures/project/looh/meta-ads-agent";
 
 const projects = [
   {
@@ -30,6 +31,12 @@ const projects = [
     slug: "city-care",
     description:
       "Case study for K.P. Sinha Memorial Hospital — a Next.js healthcare platform with online appointment booking, doctor directory, facilities, and patient portal.",
+  },
+  {
+    title: "Looh Hostels Meta Ads AI Agent",
+    slug: "meta-ads-ai-agent",
+    description:
+      "Multi-agent n8n workflow automating Meta Ads research, strategy, AI creative generation, human-in-the-loop reviews, and Meta Graph API execution.",
   },
 ];
 
@@ -74,6 +81,10 @@ export default async function ProjectPage({
 
   if (slug === "city-care") {
     return <CityCareDetails />;
+  }
+
+  if (slug === "meta-ads-ai-agent") {
+    return <MetaAdsAgentDetails />;
   }
 
   return (

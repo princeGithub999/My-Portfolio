@@ -47,7 +47,7 @@ export type ProjectDetailData = {
   year: string;
   role: string;
   platform: string;
-  liveUrl: string;
+  liveUrl?: string;
   liveLabel?: string;
   previewMode?: "mobile" | "web";
   stats: ProjectStat[];
@@ -111,15 +111,25 @@ export function ProjectDetailView({ project }: { project: ProjectDetailData }) {
             {project.tag} · {project.year}
           </span>
 
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zinc-100 text-zinc-950 text-xs font-medium hover:bg-white transition"
-          >
-            {ctaLabel}
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+          {project.liveUrl ? (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zinc-100 text-zinc-950 text-xs font-medium hover:bg-white transition"
+            >
+              {ctaLabel}
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          ) : (
+            <Link
+              href="/#contact"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zinc-100 text-zinc-950 text-xs font-medium hover:bg-white transition"
+            >
+              Request Demo
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          )}
         </div>
       </nav>
 
@@ -149,15 +159,17 @@ export function ProjectDetailView({ project }: { project: ProjectDetailData }) {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-zinc-100 text-zinc-950 text-sm font-medium hover:bg-white transition"
-              >
-                Open {ctaLabel}
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-zinc-100 text-zinc-950 text-sm font-medium hover:bg-white transition"
+                >
+                  Open {ctaLabel}
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              )}
               <a
                 href="#device-showcase"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/[0.1] bg-white/[0.03] text-zinc-200 text-sm font-medium hover:bg-white/[0.07] transition"
@@ -179,7 +191,9 @@ export function ProjectDetailView({ project }: { project: ProjectDetailData }) {
                     <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
                   </div>
                   <span className="font-mono text-[10px] text-zinc-400 truncate max-w-[200px]">
-                    {project.liveUrl.replace(/^https?:\/\//, "")}
+                    {project.liveUrl
+                      ? project.liveUrl.replace(/^https?:\/\//, "")
+                      : project.platform}
                   </span>
                 </div>
                 <div className="relative aspect-[16/11] w-full rounded-b-xl overflow-hidden bg-zinc-950">
@@ -522,21 +536,25 @@ export function ProjectDetailView({ project }: { project: ProjectDetailData }) {
               Want to build a product like this?
             </h2>
             <p className="text-zinc-400 text-sm mt-2">
-              {isWeb
-                ? "Explore the live website or get in touch for your next web or mobile build."
-                : "Explore the live release on Google Play or get in touch for your next mobile or web build."}
+              {project.liveUrl
+                ? isWeb
+                  ? "Explore the live website or get in touch for your next web or mobile build."
+                  : "Explore the live release on Google Play or get in touch for your next mobile or web build."
+                : "Interested in a custom AI agent or automation workflow? Let's discuss your use case."}
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-zinc-100 text-zinc-950 text-sm font-medium hover:bg-white transition"
-            >
-              {ctaLabel}
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-zinc-100 text-zinc-950 text-sm font-medium hover:bg-white transition"
+              >
+                {ctaLabel}
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
             <Link
               href="/#contact"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 bg-white/[0.03] text-zinc-200 text-sm font-medium hover:bg-white/[0.07] transition"

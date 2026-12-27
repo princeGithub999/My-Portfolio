@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Globe, Lock, ShieldAlert, Smartphone, Layers, X } from "lucide-react";
+import { ArrowUpRight, Bot, Globe, Lock, ShieldAlert, Smartphone, Layers, X } from "lucide-react";
 import { SpotlightCard } from "@/lib/components/spotlight-card";
 
-type ProjectCategory = "Mobile Apps" | "Web Apps";
+type ProjectCategory = "Mobile Apps" | "Web Apps" | "AI & Automation";
 
 type Project = {
   title: string;
@@ -57,6 +57,15 @@ const PROJECTS: Project[] = [
     img: "/project-images/city-care/hospital.png",
   },
   {
+    title: "Looh Hostels Meta Ads AI Agent",
+    slug: "meta-ads-ai-agent",
+    desc: "Multi-agent n8n automation with Claude Researcher, Strategy & Creative Designer agents, OpenAI image generation, Cloudinary & Meta Graph API upload pipelines, and human review gates.",
+    category: "AI & Automation",
+    badge: "n8n Multi-Agent",
+    stack: ["n8n", "Claude AI", "OpenAI", "Meta Graph API"],
+    img: "/project-images/meta-ads-agent/chat-demo.jpg",
+  },
+  {
     title: "LOOH Admin",
     slug: "looh-admin",
     desc: "Internal operations console with real-time booking telemetry, partner verification workflows, and custom financial reporting.",
@@ -78,7 +87,7 @@ const PROJECTS: Project[] = [
   },
 ];
 
-const FILTERS = ["All", "Mobile Apps", "Web Apps"] as const;
+const FILTERS = ["All", "Mobile Apps", "Web Apps", "AI & Automation"] as const;
 type Filter = (typeof FILTERS)[number];
 
 export function Projects() {
@@ -142,7 +151,12 @@ export function Projects() {
         {/* Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((project) => {
-            const CategoryIcon = project.category === "Web Apps" ? Globe : Smartphone;
+            const CategoryIcon =
+              project.category === "AI & Automation"
+                ? Bot
+                : project.category === "Web Apps"
+                  ? Globe
+                  : Smartphone;
             const cardContent = (
               <SpotlightCard className="h-full flex flex-col group cursor-pointer hover:-translate-y-1">
                 {/* Media */}
